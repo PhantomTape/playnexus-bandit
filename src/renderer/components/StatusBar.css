@@ -1,0 +1,124 @@
+.status-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(10, 0, 24, 0.8) 100%
+  );
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  border-top: 1px solid rgba(0, 240, 255, 0.3);
+  z-index: 1000;
+  box-shadow: 
+    0 -4px 20px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(0, 240, 255, 0.1);
+}
+
+.status-bar-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  padding: 0 20px;
+  font-size: 12px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(0, 240, 255, 0.4);
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+}
+
+.status-dot.active {
+  background: #00f0ff;
+  box-shadow: 
+    0 0 15px rgba(0, 240, 255, 0.8),
+    0 0 30px rgba(0, 240, 255, 0.4);
+  animation: status-dot-pulse 2s ease-in-out infinite;
+}
+
+@keyframes status-dot-pulse {
+  0%, 100% {
+    box-shadow: 
+      0 0 15px rgba(0, 240, 255, 0.8),
+      0 0 30px rgba(0, 240, 255, 0.4);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 
+      0 0 25px rgba(0, 240, 255, 1),
+      0 0 50px rgba(0, 240, 255, 0.6);
+    transform: scale(1.2);
+  }
+}
+
+.status-text {
+  color: rgba(0, 240, 255, 0.9);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
+}
+
+.status-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress-label {
+  color: rgba(0, 240, 255, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.progress-value {
+  color: #00f0ff;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.8);
+  min-width: 50px;
+  text-align: right;
+}
+
+.status-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(0, 240, 255, 0.8);
+  font-weight: 600;
+}
+
+.status-brand span:first-child {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  background: linear-gradient(135deg, #00f0ff, #8a2be2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.brand-separator {
+  color: rgba(0, 240, 255, 0.4);
+  font-weight: 700;
+}
+
+.status-brand span:last-child {
+  font-family: 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
